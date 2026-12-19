@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vico Motors — Gerador de Anúncios</title>
+  <meta name="description" content="Gerador rápido de anúncios para Instagram da Vico Motors (São Leopoldo - RS)." />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #dc2626;
+      --accent-hover: #b91c1c;
+      --dark: #0f172a;
+      --success: #059669;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #000000;
+      color: #fff;
+      padding: 14px 20px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 92px;
+      max-width: 100%;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    main {
+      max-width: 560px;
+      margin: 26px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .input-prefix {
+      position: relative;
+    }
+
+    .input-prefix span {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .input-prefix input {
+      padding-left: 42px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px 16px;
+      transition: background 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      margin-top: 6px;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary.done {
+      background: var(--success);
+    }
+
+    .btn-secondary {
+      background: var(--dark);
+      color: #fff;
+      margin-top: 10px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+    }
+
+    .btn-secondary:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary.done {
+      background: var(--success);
+    }
+
+    .btn-outline {
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.83rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 410px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: #f8fafc;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus {
+      background: #fff;
+      border-color: var(--accent);
+    }
+
+    .store-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .store-box strong {
+      color: var(--text);
+    }
+
+    .skill-card {
+      grid-column: 1 / -1;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .skill-text {
+      margin-top: 14px;
+      min-height: 220px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 16px 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="logovicoseminovos.png" alt="Vico Motors — Seminovos de Confiança" class="brand-logo" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-title" style="margin-bottom: 14px;">1. Preencha os dados do carro</div>
+
+      <div class="steps">
+        <span class="step-pill">1. Preencha</span>
+        <span class="step-pill">2. Clique no botão vermelho</span>
+        <span class="step-pill">3. Cole no Gemini e envie</span>
+      </div>
+
+      <form id="carForm">
+        <div class="form-group">
+          <label for="nome">Nome do veículo</label>
+          <input
+            type="text"
+            id="nome"
+            placeholder="Ex: Fiat Stilo Sporting 1.8 Flex"
+            required
+          />
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="modelo">Modelo / Ano</label>
+            <input
+              type="text"
+              id="modelo"
+              placeholder="Ex: 2009"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="km">KM</label>
+            <input
+              type="text"
+              id="km"
+              inputmode="numeric"
+              placeholder="Ex: 58.950"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="valor">Valor</label>
+          <div class="input-prefix">
+            <span>R$</span>
+            <input
+              type="text"
+              id="valor"
+              inputmode="decimal"
+              placeholder="Ex: 45.000,00"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cambio">Câmbio</label>
+          <input
+            type="text"
+            id="cambio"
+            list="cambiosSugeridos"
+            placeholder="Ex: Manual de 5 marchas"
+            required
+          />
+          <datalist id="cambiosSugeridos">
+            <option value="Manual de 5 marchas"></option>
+            <option value="Manual de 6 marchas"></option>
+            <option value="Automático de 6 marchas"></option>
+            <option value="Automático CVT"></option>
+            <option value="Automatizado"></option>
+          </datalist>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnAbrirGemini">
+          COPIAR E ABRIR NO GEMINI
+        </button>
+
+        <button type="button" class="btn-outline" id="btnLimpar">
+          Limpar campos
+        </button>
+
+        <div class="toast" id="toast"></div>
+      </form>
+    </section>
+
+    <section class="card" style="display: none;" aria-hidden="true">
+      <div class="card-title">2. Pedido pronto para o Gemini</div>
+      <div class="card-subtitle">Gerado automaticamente em tempo real com a regra da Vico Motors.</div>
+      <textarea
+        id="previewPrompt"
+        spellcheck="false"
+        placeholder="Preencha os 5 dados ao lado para visualizar o pedido que será enviado ao Gemini..."
+      ></textarea>
+    </section>
+
+    <section class="card skill-card" style="display: none;" aria-hidden="true">
+      <details>
+        <summary>
+          <span>Usar como Habilidade (substituto oficial dos Gems no Gemini)</span>
+          <span class="badge">SKILL.md</span>
+        </summary>
+        <p style="font-size: 0.84rem; color: #475569; margin-top: 12px;">
+          Como o Google substituiu os Gems pelas <strong>Habilidades</strong>, você pode copiar o texto abaixo e cadastrar como uma Habilidade no Gemini para compartilhar com os vendedores. Depois, basta enviar os 5 dados do carro diretamente no chat.
+        </p>
+        <textarea id="skillText" class="skill-text" readonly></textarea>
+        <button type="button" class="btn-secondary" id="btnCopiarSkill" style="max-width: 280px;">
+          Copiar texto da Habilidade
+        </button>
+      </details>
+    </section>
+  </main>
+
+  <footer style="display: none;" aria-hidden="true">
+    Vico Motors · São Leopoldo - RS · Sem chaves de API no código (100% seguro para GitHub Pages)
+  </footer>
+
+  <script>
+    const SKILL_MD = `---
+name: anuncios-vico-motors
+description: "Cria anuncios prontos de carros para o Instagram no padrao visual fixo da Vico Motors (Sao Leopoldo - RS), com especificacoes tecnicas, beneficios, destaques, condicoes de pagamento e rodape completo da loja."
+---
+# anuncios-vico-motors
+
+Gera legendas completas e prontas para colar no Instagram para veículos do estoque da Vico Motors, seguindo exatamente a estrutura, o tom comercial, os emojis e os dados fixos da loja.
+
+## Regras Obrigatórias
+1. Pesquise e confira a ficha técnica brasileira REAL da versão e ano informados: motorização (cilindrada, combustível, cilindros e válvulas), potência em cv ("até X cv" quando flex), câmbio e número de marchas, comprimento/largura/altura (em mm), porta-malas (em litros) e tanque (em litros).
+2. Não invente dados técnicos nem equipamentos que a versão não possui. Se não conseguir confirmar algum número com segurança, escreva [confirmar] ao lado dele.
+3. Repita EXATAMENTE os mesmos valores de KM e Valor em todos os pontos do anúncio (resumo inicial, destaques e preço final).
+4. Se a quilometragem for baixa para o ano (até 9.000 km/ano em média), use "Apenas [KM] km" no primeiro destaque ⭐.
+5. Ajuste a concordância: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
+6. Adapte a pergunta de abertura à categoria correta do carro (hatch, hatch médio, sedã, SUV, picape, furgão).
+7. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐.
+8. Não adicione hashtags, aspas, introduções ou blocos de código na legenda final.
+
+## Modelo Fixo de Anúncio
+
+[MARCA] [MODELO] [VERSÃO] [MOTOR] [ANO] - [3 QUALIDADES EM MAIÚSCULAS]!
+
+[Pergunta curta de abertura conectada à categoria do carro.] [Frase curta recomendando este modelo/versão.]
+
+🗓️ Ano: [ANO]
+🛣️ [KM] km
+💰 R$ [VALOR]
+
+✅ [Benefício 1 real da versão]
+✅ [Benefício 2]
+✅ [Benefício 3]
+✅ [Benefício 4]
+✅ [Benefício 5]
+✅ [Benefício 6]
+✅ [Benefício 7]
+✅ [Benefício 8]
+✅ [Benefício 9 (opcional)]
+✅ [Benefício 10 (opcional)]
+
+🔹 Motorização e Desempenho 🔹
+⚙️ Motor: [exato]
+⚡ Potência: [exato em cv]
+🔄 Câmbio: [exato]
+⛽ Combustível: [exato]
+
+🔹 Dimensões e Espaço 🔹
+📏 Comprimento: [X.XXX] mm | Largura: [X.XXX] mm | Altura: [X.XXX] mm
+🛍️ Porta-malas: [XXX] litros - [frase curta destacando o espaço]!
+⛽ Tanque: [XX] litros
+
+🔥 DESTAQUES [DESTE ou DESTA] [MODELO EM MAIÚSCULAS]:
+
+⭐ [KM km ou Apenas KM km]
+⭐ [Destaque 2 real]
+⭐ [Destaque 3 real]
+⭐ [Destaque 4 real]
+⭐ [Destaque 5 real]
+
+💥 R$ [VALOR]!
+
+💰 Melhores condições do mercado
+🔄 Aceitamos seu veículo na troca, com a melhor avaliação
+💳 Financiamento em até 60X
+💳 Parcele a entrada em até 21X no Cartão de Crédito
+
+📍 VICO MOTORS
+Av. Theodomiro Porto da Fonseca, nº 1346, Padre Reus, São Leopoldo - RS
+
+📞 Chama no WhatsApp: (51) 99918-2122`;
+
+    const elNome = document.getElementById('nome');
+    const elModelo = document.getElementById('modelo');
+    const elKm = document.getElementById('km');
+    const elValor = document.getElementById('valor');
+    const elCambio = document.getElementById('cambio');
+    const elPreview = document.getElementById('previewPrompt');
+    const elSkill = document.getElementById('skillText');
+    const elToast = document.getElementById('toast');
+
+    const form = document.getElementById('carForm');
+    const btnAbrirGemini = document.getElementById('btnAbrirGemini');
+    const btnCopiarSkill = document.getElementById('btnCopiarSkill');
+    const btnLimpar = document.getElementById('btnLimpar');
+
+    elSkill.value = SKILL_MD;
+
+    function formatarKm(raw) {
+      const digits = raw.replace(/\D/g, '');
+      if (!digits) return '';
+      return Number(digits).toLocaleString('pt-BR');
+    }
+
+    function formatarValor(raw) {
+      const cleaned = raw.trim();
+      if (!cleaned) return '';
+      if (/^\d{1,3}(\.\d{3})*,\d{2}$/.test(cleaned)) {
+        return cleaned;
+      }
+      if (cleaned.includes(',')) {
+        const parts = cleaned.split(',');
+        const intPart = parts[0].replace(/\D/g, '') || '0';
+        const decPart = (parts[1] || '').replace(/\D/g, '').padEnd(2, '0').slice(0, 2);
+        return `${Number(intPart).toLocaleString('pt-BR')},${decPart}`;
+      }
+      const digits = cleaned.replace(/\D/g, '');
+      if (!digits) return cleaned;
+      return `${Number(digits).toLocaleString('pt-BR')},00`;
+    }
+
+    function montarPrompt() {
+      const nome = elNome.value.trim();
+      const modelo = elModelo.value.trim();
+      const kmFmt = formatarKm(elKm.value);
+      const valorFmt = formatarValor(elValor.value);
+      const cambio = elCambio.value.trim();
+
+      if (!nome && !modelo && !kmFmt && !valorFmt && !cambio) {
+        return '';
+      }
+
+      const kmDisplay = kmFmt ? `${kmFmt} km` : '[INSERIR KM] km';
+      const valorDisplay = valorFmt || '[INSERIR VALOR]';
+
+      return `Crie um anúncio pronto para o Instagram da VICO MOTORS (São Leopoldo - RS) seguindo EXATAMENTE as instruções abaixo.
+
+DADOS DO VEÍCULO:
+- Nome do veículo: ${nome || '[INSERIR NOME]'}
+- Modelo / Ano: ${modelo || '[INSERIR ANO]'}
+- KM: ${kmDisplay}
+- Valor: R$ ${valorDisplay}
+- Câmbio: ${cambio || '[INSERIR CÂMBIO]'}
+
+REGRAS OBRIGATÓRIAS:
+1. Pesquise e confira a ficha técnica brasileira REAL dessa versão e ano específicos: motorização (cilindrada, combustível, cilindros e válvulas), potência em cv ("até X cv" se flex), câmbio, comprimento/largura/altura em mm, porta-malas em litros, tanque em litros e equipamentos REAIS da versão.
+2. NÃO invente números nem equipamentos. Se não puder confirmar algum dado técnico com segurança, escreva [confirmar] ao lado dele.
+3. Repita EXATAMENTE os mesmos valores de KM (${kmDisplay}) e Valor (R$ ${valorDisplay}) em todos os pontos do anúncio (resumo inicial, destaques e preço final).
+4. Se a quilometragem for baixa para o ano (média até 9.000 km/ano), escreva "Apenas ${kmDisplay}" no primeiro destaque ⭐. Caso contrário, escreva "${kmDisplay}".
+5. Use concordância correta: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
+6. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐.
+7. Entregue SOMENTE o anúncio pronto para copiar e colar (sem hashtags, sem aspas, sem blocos de código e sem comentários extras).
+
+MODELO FIXO OBRIGATÓRIO:
+
+[MARCA] [MODELO] [VERSÃO] [MOTOR] [ANO] - [3 QUALIDADES EM MAIÚSCULAS]!
+
+[Pergunta curta de abertura conectada à categoria do carro.] [Frase curta recomendando este modelo/versão.]
+
+🗓️ Ano: ${modelo || '[ANO]'}
+🛣️ ${kmDisplay}
+💰 R$ ${valorDisplay}
+
+✅ [Benefício 1 real da versão]
+✅ [Benefício 2]
+✅ [Benefício 3]
+✅ [Benefício 4]
+✅ [Benefício 5]
+✅ [Benefício 6]
+✅ [Benefício 7]
+✅ [Benefício 8]
+✅ [Benefício 9 (opcional)]
+✅ [Benefício 10 (opcional)]
+
+🔹 Motorização e Desempenho 🔹
+⚙️ Motor: [exato]
+⚡ Potência: [exato em cv]
+🔄 Câmbio: ${cambio || '[exato]'}
+⛽ Combustível: [exato]
+
+🔹 Dimensões e Espaço 🔹
+📏 Comprimento: [X.XXX] mm | Largura: [X.XXX] mm | Altura: [X.XXX] mm
+🛍️ Porta-malas: [XXX] litros - [frase curta destacando o espaço]!
+⛽ Tanque: [XX] litros
+
+🔥 DESTAQUES [DESTE ou DESTA] [MODELO EM MAIÚSCULAS]:
+
+⭐ [${kmDisplay} ou Apenas ${kmDisplay}]
+⭐ [Destaque 2 real]
+⭐ [Destaque 3 real]
+⭐ [Destaque 4 real]
+⭐ [Destaque 5 real]
+
+💥 R$ ${valorDisplay}!
+
+💰 Melhores condições do mercado
+🔄 Aceitamos seu veículo na troca, com a melhor avaliação
+💳 Financiamento em até 60X
+💳 Parcele a entrada em até 21X no Cartão de Crédito
+
+📍 VICO MOTORS
+Av. Theodomiro Porto da Fonseca, nº 1346, Padre Reus, São Leopoldo - RS
+
+📞 Chama no WhatsApp: (51) 99918-2122`;
+    }
+
+    function atualizarPreview() {
+      elPreview.value = montarPrompt();
+    }
+
+    async function copiarTexto(texto) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = texto;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        return true;
+      }
+    }
+
+    function mostrarToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add('show');
+      setTimeout(() => elToast.classList.remove('show'), 4500);
+    }
+
+    [elNome, elModelo, elKm, elValor, elCambio].forEach((el) => {
+      el.addEventListener('input', atualizarPreview);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      atualizarPreview();
+      const texto = elPreview.value.trim();
+      if (!texto) return;
+
+      await copiarTexto(texto);
+      const original = btnAbrirGemini.textContent;
+      btnAbrirGemini.textContent = 'COPIADO! ABRINDO GEMINI...';
+      btnAbrirGemini.classList.add('done');
+      mostrarToast('Pedido copiado! No Gemini que abriu, é só colar (Ctrl+V ou toque longo) e enviar.');
+
+      window.open('https://gemini.google.com/app', '_blank', 'noopener');
+
+      setTimeout(() => {
+        btnAbrirGemini.textContent = original;
+        btnAbrirGemini.classList.remove('done');
+      }, 2200);
+    });
+
+    btnCopiarSkill.addEventListener('click', async () => {
+      await copiarTexto(elSkill.value);
+      const original = btnCopiarSkill.textContent;
+      btnCopiarSkill.textContent = 'Habilidade copiada!';
+      btnCopiarSkill.classList.add('done');
+      setTimeout(() => {
+        btnCopiarSkill.textContent = original;
+        btnCopiarSkill.classList.remove('done');
+      }, 1800);
+    });
+
+    btnLimpar.addEventListener('click', () => {
+      form.reset();
+      elPreview.value = '';
+      elToast.classList.remove('show');
+      elNome.focus();
+    });
+  </script>
+</body>
+</html>
