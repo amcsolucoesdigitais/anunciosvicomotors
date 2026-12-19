@@ -120,22 +120,6 @@
       margin-bottom: 18px;
     }
 
-    .steps {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .step-pill {
-      font-size: 0.73rem;
-      font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
     .form-group {
       margin-bottom: 14px;
     }
@@ -365,14 +349,6 @@
 
   <main>
     <section class="card">
-      <div class="card-title" style="margin-bottom: 14px;">1. Preencha os dados do carro</div>
-
-      <div class="steps">
-        <span class="step-pill">1. Preencha</span>
-        <span class="step-pill">2. Clique no botão vermelho</span>
-        <span class="step-pill">3. Cole no Gemini e envie</span>
-      </div>
-
       <form id="carForm">
         <div class="form-group">
           <label for="nome">Nome do veículo</label>
@@ -491,13 +467,12 @@ Gera legendas completas e prontas para colar no Instagram para veículos do esto
 
 ## Regras Obrigatórias
 1. Pesquise e confira a ficha técnica brasileira REAL da versão e ano informados: motorização (cilindrada, combustível, cilindros e válvulas), potência em cv ("até X cv" quando flex), câmbio e número de marchas, comprimento/largura/altura (em mm), porta-malas (em litros) e tanque (em litros).
-2. Não invente dados técnicos nem equipamentos que a versão não possui. Se não conseguir confirmar algum número com segurança, escreva [confirmar] ao lado dele.
-3. Repita EXATAMENTE os mesmos valores de KM e Valor em todos os pontos do anúncio (resumo inicial, destaques e preço final).
-4. Se a quilometragem for baixa para o ano (até 9.000 km/ano em média), use "Apenas [KM] km" no primeiro destaque ⭐.
-5. Ajuste a concordância: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
-6. Adapte a pergunta de abertura à categoria correta do carro (hatch, hatch médio, sedã, SUV, picape, furgão).
-7. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐.
-8. Não adicione hashtags, aspas, introduções ou blocos de código na legenda final.
+2. Não invente dados técnicos nem equipamentos que a versão não possui. Não adicione marcações, avisos ou palavras entre colchetes no anúncio final.
+3. Exiba KM e Valor APENAS uma vez, no resumo inicial do anúncio. NÃO repita o KM nem o Valor nos destaques ou no final do anúncio.
+4. Ajuste a concordância: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
+5. Adapte a pergunta de abertura à categoria correta do carro (hatch, hatch médio, sedã, SUV, picape, furgão).
+6. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐ (sem repetir KM ou Valor).
+7. Não adicione hashtags, aspas, introduções ou blocos de código na legenda final.
 
 ## Modelo Fixo de Anúncio
 
@@ -533,13 +508,11 @@ Gera legendas completas e prontas para colar no Instagram para veículos do esto
 
 🔥 DESTAQUES [DESTE ou DESTA] [MODELO EM MAIÚSCULAS]:
 
-⭐ [KM km ou Apenas KM km]
+⭐ [Destaque 1 real]
 ⭐ [Destaque 2 real]
 ⭐ [Destaque 3 real]
 ⭐ [Destaque 4 real]
 ⭐ [Destaque 5 real]
-
-💥 R$ [VALOR]!
 
 💰 Melhores condições do mercado
 🔄 Aceitamos seu veículo na troca, com a melhor avaliação
@@ -615,12 +588,11 @@ DADOS DO VEÍCULO:
 
 REGRAS OBRIGATÓRIAS:
 1. Pesquise e confira a ficha técnica brasileira REAL dessa versão e ano específicos: motorização (cilindrada, combustível, cilindros e válvulas), potência em cv ("até X cv" se flex), câmbio, comprimento/largura/altura em mm, porta-malas em litros, tanque em litros e equipamentos REAIS da versão.
-2. NÃO invente números nem equipamentos. Se não puder confirmar algum dado técnico com segurança, escreva [confirmar] ao lado dele.
-3. Repita EXATAMENTE os mesmos valores de KM (${kmDisplay}) e Valor (R$ ${valorDisplay}) em todos os pontos do anúncio (resumo inicial, destaques e preço final).
-4. Se a quilometragem for baixa para o ano (média até 9.000 km/ano), escreva "Apenas ${kmDisplay}" no primeiro destaque ⭐. Caso contrário, escreva "${kmDisplay}".
-5. Use concordância correta: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
-6. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐.
-7. Entregue SOMENTE o anúncio pronto para copiar e colar (sem hashtags, sem aspas, sem blocos de código e sem comentários extras).
+2. NÃO invente números nem equipamentos. NÃO adicione marcações, avisos ou palavras entre colchetes no anúncio final.
+3. Exiba KM (${kmDisplay}) e Valor (R$ ${valorDisplay}) APENAS uma vez, no resumo inicial do anúncio. NÃO repita o KM nem o Valor nos destaques ou no final do anúncio.
+4. Use concordância correta: DESTAQUES DESTE (masculino) ou DESTAQUES DESTA (feminino, ex.: Tracker, Toro, Strada, Spin, Kicks, HR-V, Duster, EcoSport, S10, Hilux, Ranger).
+5. Escreva de 8 a 10 benefícios práticos com ✅ e exatamente 5 destaques curtos com ⭐ (sem repetir KM ou Valor).
+6. Entregue SOMENTE o anúncio pronto para copiar e colar (sem hashtags, sem aspas, sem blocos de código e sem comentários extras).
 
 MODELO FIXO OBRIGATÓRIO:
 
@@ -656,13 +628,11 @@ MODELO FIXO OBRIGATÓRIO:
 
 🔥 DESTAQUES [DESTE ou DESTA] [MODELO EM MAIÚSCULAS]:
 
-⭐ [${kmDisplay} ou Apenas ${kmDisplay}]
+⭐ [Destaque 1 real]
 ⭐ [Destaque 2 real]
 ⭐ [Destaque 3 real]
 ⭐ [Destaque 4 real]
 ⭐ [Destaque 5 real]
-
-💥 R$ ${valorDisplay}!
 
 💰 Melhores condições do mercado
 🔄 Aceitamos seu veículo na troca, com a melhor avaliação
@@ -744,3 +714,4 @@ Av. Theodomiro Porto da Fonseca, nº 1346, Padre Reus, São Leopoldo - RS
   </script>
 </body>
 </html>
+```[cite: 1, 5]
